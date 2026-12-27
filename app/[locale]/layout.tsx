@@ -25,7 +25,7 @@ export default async function LocaleLayout({
 						<div className="w-full max-w-[70rem] min-h-dvh flex flex-col justify-between px-4 sm:px-7 lg:px-10">
 							<Header />
 							<main className="flex-1 w-full">{children}</main>
-							<Footer />
+							<Footer year={new Date().getFullYear()} />
 						</div>
 						<Toaster position="top-center" reverseOrder={false} />
 						<SpeedInsights />

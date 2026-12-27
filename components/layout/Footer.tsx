@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { HomeFooter } from "@/components/home/HomeFooter";
 import { GithubIcon } from "@/components/icons/lucide-github";
 import { usePathname } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/config";
 
-export function Footer() {
+export function Footer({ year }: { year: number }) {
 	const pathname = usePathname();
-	if (pathname === "/") return null;
+	if (pathname === "/") return <HomeFooter year={year} />;
 
 	return (
 		<footer className="mx-auto mb-5 mt-16 w-full">
@@ -26,7 +27,7 @@ export function Footer() {
 						</span>
 					))}
 					<span className="ml-1">
-						&copy; {new Date().getFullYear()} {siteConfig.title}
+						&copy; {year} {siteConfig.title}
 					</span>
 				</div>
 

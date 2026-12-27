@@ -3,42 +3,45 @@
 import { motion } from "motion/react";
 import { skills } from "@/lib/data/home";
 import { cn } from "@/lib/utils";
-import { containerPx, fadeUp, stagger } from "./constants";
+import {
+	containerPx,
+	fadeUp,
+	revealOnce,
+	sectionHeadingClass,
+	stagger,
+} from "./constants";
 
 export function SkillsList() {
 	return (
-		<section className={cn(containerPx, "py-16")}>
-			<h2 className="sr-only">Skills</h2>
-			<motion.div
-				initial="hidden"
-				whileInView="visible"
-				viewport={{ once: false, margin: "-80px" }}
-				variants={stagger}
+		<motion.section
+			{...revealOnce}
+			variants={stagger}
+			className={cn(containerPx, "py-16 sm:py-24")}
+		>
+			<motion.h2
+				variants={fadeUp}
+				className={cn(sectionHeadingClass, "mb-8 sm:mb-12")}
 			>
-				{skills.map((skill, i) => (
+				Skills
+			</motion.h2>
+			<div className="border-b border-foreground/15">
+				{skills.map((skill) => (
 					<motion.div
 						key={skill.category}
 						variants={fadeUp}
-						custom={i}
-						className="flex flex-col sm:flex-row sm:items-center justify-between py-6 border-t border-foreground/15 gap-3"
+						className="grid gap-3 border-t border-foreground/15 py-6 sm:grid-cols-[2fr_3fr] sm:items-baseline sm:gap-10 sm:py-7"
 					>
-						<h3 className="text-lg sm:text-xl font-semibold text-foreground">
+						<h3 className="text-lg font-medium text-foreground sm:text-xl">
 							{skill.category}
 						</h3>
-						<div className="flex flex-wrap gap-2">
-							{skill.tags.map((tag, tagIndex) => (
-								<span key={tag} className="text-sm text-foreground/60">
-									{tag}
-									{tagIndex < skill.tags.length - 1 && (
-										<span className="ml-2">·</span>
-									)}
-								</span>
+						<ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-muted-foreground">
+							{skill.tags.map((tag) => (
+								<li key={tag}>{tag}</li>
 							))}
-						</div>
+						</ul>
 					</motion.div>
 				))}
-				<div className="border-t border-foreground/15" />
-			</motion.div>
-		</section>
+			</div>
+		</motion.section>
 	);
 }

@@ -5,7 +5,7 @@ const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
 	turbopack: {
-		root: ".",
+		root: __dirname,
 	},
 	images: {
 		remotePatterns: [

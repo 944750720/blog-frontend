@@ -1,61 +1,66 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
-import { TextureCard } from "@/components/ui/texture-card";
 import { projects } from "@/lib/data/home";
 import { cn } from "@/lib/utils";
-import { containerPx, fadeInView, fadeUp, stagger } from "./constants";
+import {
+	containerPx,
+	fadeUp,
+	revealOnce,
+	sectionHeadingClass,
+	stagger,
+} from "./constants";
 
 export function ProjectsGrid() {
 	return (
-		<section className={cn(containerPx, "py-16")}>
+		<motion.section
+			{...revealOnce}
+			variants={stagger}
+			className={cn(containerPx, "py-16 sm:py-24")}
+		>
 			<motion.h2
-				{...fadeInView}
-				className="text-4xl sm:text-6xl font-display font-extrabold mb-10 text-foreground"
+				variants={fadeUp}
+				className={cn(sectionHeadingClass, "mb-8 sm:mb-12")}
 			>
 				Featured
 			</motion.h2>
-			<motion.div
-				initial="hidden"
-				whileInView="visible"
-				viewport={{ once: true, margin: "-40px" }}
-				variants={stagger}
-				className="grid grid-cols-1 sm:grid-cols-2 gap-6"
-			>
-				{projects.map((project, i) => (
-					<motion.div key={project.title} variants={fadeUp} custom={i}>
-						<Link
-							href={project.href}
-							className="group block transition-transform duration-300 ease-out hover:scale-[1.02]"
-						>
-							<TextureCard className="rounded-xl">
-								<article className="p-3">
-									<div
-										className={cn(
-											"relative aspect-4/3 rounded-lg overflow-hidden",
-											project.color,
-										)}
-									>
-										<div className="absolute inset-0 bg-linear-to-t from-overlay/40 to-transparent z-10" />
-										<div className="absolute inset-0 flex items-center justify-center">
-											<span className="text-overlay-foreground/30 text-7xl font-display font-extrabold">
-												{project.title.charAt(0)}
-											</span>
-										</div>
-									</div>
-									<h3 className="text-xl font-semibold mt-4 group-hover:opacity-70 transition-opacity text-foreground">
+			<div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2">
+				{projects.map((project) => (
+					<motion.article key={project.title} variants={fadeUp}>
+						<Link href={project.href} className="group block">
+							<div
+								className={cn(
+									"relative aspect-4/3 overflow-hidden rounded-xl",
+									project.color,
+								)}
+							>
+								<span
+									aria-hidden="true"
+									className="absolute -bottom-[0.12em] left-5 font-display text-[clamp(9rem,22vw,17rem)] leading-none text-foreground/10 transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none"
+								>
+									{project.title.charAt(0)}
+								</span>
+							</div>
+							<div className="mt-4 flex items-start justify-between gap-4">
+								<div>
+									<h3 className="text-xl font-medium text-foreground">
 										{project.title}
 									</h3>
-									<p className="text-sm text-foreground/60">
+									<p className="mt-1 text-sm text-muted-foreground">
 										{project.subtitle}
 									</p>
-								</article>
-							</TextureCard>
+								</div>
+								<ArrowUpRight
+									aria-hidden="true"
+									className="mt-1 size-5 shrink-0 text-muted-foreground transition-[translate,color] duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground motion-reduce:transition-none"
+								/>
+							</div>
 						</Link>
-					</motion.div>
+					</motion.article>
 				))}
-			</motion.div>
-		</section>
+			</div>
+		</motion.section>
 	);
 }

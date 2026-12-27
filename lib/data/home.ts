@@ -67,6 +67,6 @@ export const projects = [
 export const statementText =
 	"From idea to launch. Clean, scalable digital products built to move fast, stay simple, and perform in real-world use, driven by clarity, structured systems, and intentional design.";
 
-export const statementChars = statementText
-	.split("")
-	.map((char, i) => ({ id: `c${i}`, char }));
+export const statementWords = statementText
+	.split(" ")
+	.map((word, i) => ({ id: `w${i}`, word }));

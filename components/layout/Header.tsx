@@ -25,7 +25,7 @@ export function Header() {
 		<header className="sticky top-4 z-50">
 			<div
 				className={cn(
-					"flex items-center justify-between rounded-2xl px-4 py-2 transition-all duration-300",
+					"flex h-(--header-height) items-center justify-between rounded-2xl px-4 transition-[margin,background-color,border-color,box-shadow] duration-500 ease-out motion-reduce:transition-none",
 					{
 						"border border-border bg-cream/80 backdrop-blur shadow-sm md:mx-[8%] dark:bg-background/80":
 							isNotTop,
